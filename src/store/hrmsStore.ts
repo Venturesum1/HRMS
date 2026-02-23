@@ -1,0 +1,284 @@
+import { Employee, AttendanceRecord, LeaveRequest, Job, Applicant, Payslip } from "@/types/hrms";
+
+const STORAGE_KEYS = {
+  employees: "hrms_employees",
+  attendance: "hrms_attendance",
+  leaves: "hrms_leaves",
+  jobs: "hrms_jobs",
+  applicants: "hrms_applicants",
+  payslips: "hrms_payslips",
+  auth: "hrms_auth",
+};
+
+function get<T>(key: string, fallback: T[] = []): T[] {
+  try {
+    const d = localStorage.getItem(key);
+    return d ? JSON.parse(d) : fallback;
+  } catch { return fallback; }
+}
+
+function set<T>(key: string, data: T[]) {
+  localStorage.setItem(key, JSON.stringify(data));
+}
+
+// SEED DATA
+const seedEmployees: Employee[] = [
+  { id: "1", employeeCode: "EMP001", name: "Rahul Sharma", department: "IT", designation: "Software Developer", joiningDate: "2023-01-15", contact: "9876543210", email: "rahul@webtech99.com", basicSalary: 30000, status: "active" },
+  { id: "2", employeeCode: "EMP002", name: "Priya Mehta", department: "Marketing", designation: "Content Writer", joiningDate: "2023-03-01", contact: "9876543211", email: "priya@webtech99.com", basicSalary: 25000, status: "active" },
+  { id: "3", employeeCode: "EMP003", name: "Amisha Patel", department: "Marketing", designation: "Content Writer", joiningDate: "2025-09-01", contact: "9876543212", email: "amisha@webtech99.com", basicSalary: 16000, status: "active" },
+  { id: "4", employeeCode: "EMP004", name: "Vikram Singh", department: "Finance", designation: "Accountant", joiningDate: "2022-06-10", contact: "9876543213", email: "vikram@webtech99.com", basicSalary: 28000, status: "active" },
+  { id: "5", employeeCode: "EMP005", name: "Neha Gupta", department: "HR", designation: "HR Executive", joiningDate: "2024-01-20", contact: "9876543214", email: "neha@webtech99.com", basicSalary: 22000, status: "active" },
+];
+
+function initSeed() {
+  if (!localStorage.getItem(STORAGE_KEYS.employees)) {
+    set(STORAGE_KEYS.employees, seedEmployees);
+  }
+}
+initSeed();
+
+// AUTH
+export function login(username: string, password: string): boolean {
+  if (username === "admin" && password === "admin123") {
+    localStorage.setItem(STORAGE_KEYS.auth, JSON.stringify({ username, loggedIn: true, loginTime: Date.now() }));
+    return true;
+  }
+  return false;
+}
+
+export function isLoggedIn(): boolean {
+  try {
+    const d = localStorage.getItem(STORAGE_KEYS.auth);
+    if (!d) return false;
+    const auth = JSON.parse(d);
+    // Auto-logout after 8 hours
+    if (Date.now() - auth.loginTime > 8 * 60 * 60 * 1000) {
+      logout();
+      return false;
+    }
+    return auth.loggedIn;
+  } catch { return false; }
+}
+
+export function logout() {
+  localStorage.removeItem(STORAGE_KEYS.auth);
+}
+
+// EMPLOYEES
+export function getEmployees(): Employee[] { return get<Employee>(STORAGE_KEYS.employees); }
+export function getActiveEmployees(): Employee[] { return getEmployees().filter(e => e.status === "active"); }
+
+export function addEmployee(emp: Omit<Employee, "id" | "employeeCode" | "status">): Employee {
+  const employees = getEmployees();
+  const nextNum = employees.length + 1;
+  const newEmp: Employee = {
+    ...emp,
+    id: crypto.randomUUID(),
+    employeeCode: `EMP${String(nextNum).padStart(3, "0")}`,
+    status: "active",
+  };
+  set(STORAGE_KEYS.employees, [...employees, newEmp]);
+  return newEmp;
+}
+
+export function updateEmployee(id: string, data: Partial<Employee>) {
+  const employees = getEmployees().map(e => e.id === id ? { ...e, ...data } : e);
+  set(STORAGE_KEYS.employees, employees);
+}
+
+export function deleteEmployee(id: string) {
+  updateEmployee(id, { status: "inactive" });
+}
+
+// ATTENDANCE
+export function getAttendance(month?: number, year?: number): AttendanceRecord[] {
+  let records = get<AttendanceRecord>(STORAGE_KEYS.attendance);
+  if (month !== undefined && year !== undefined) {
+    records = records.filter(r => r.month === month && r.year === year);
+  }
+  return records;
+}
+
+export function getEmployeeAttendance(employeeId: string, month: number, year: number): AttendanceRecord[] {
+  return getAttendance(month, year).filter(r => r.employeeId === employeeId);
+}
+
+export function markAttendance(records: Omit<AttendanceRecord, "id">[]) {
+  const existing = get<AttendanceRecord>(STORAGE_KEYS.attendance);
+  const newRecords = records.map(r => {
+    const existingRecord = existing.find(e => e.employeeId === r.employeeId && e.date === r.date);
+    if (existingRecord) {
+      return { ...existingRecord, status: r.status };
+    }
+    return { ...r, id: crypto.randomUUID() };
+  });
+  
+  const updatedIds = new Set(newRecords.filter(r => existing.some(e => e.id === r.id)).map(r => r.id));
+  const kept = existing.filter(e => !updatedIds.has(e.id));
+  const brandNew = newRecords.filter(r => !updatedIds.has(r.id));
+  const updated = newRecords.filter(r => updatedIds.has(r.id));
+  
+  set(STORAGE_KEYS.attendance, [...kept, ...updated, ...brandNew]);
+}
+
+// LEAVES
+export function getLeaves(): LeaveRequest[] { return get<LeaveRequest>(STORAGE_KEYS.leaves); }
+
+export function getPaidLeaveCount(employeeId: string, month: number, year: number): number {
+  return getLeaves().filter(l => 
+    l.employeeId === employeeId && l.month === month && l.year === year && 
+    l.leaveType === "Paid" && l.status === "Approved"
+  ).reduce((sum, l) => sum + l.numberOfDays, 0);
+}
+
+export function applyLeave(leave: Omit<LeaveRequest, "id" | "appliedAt">): { success: boolean; message: string } {
+  if (leave.leaveType === "Paid") {
+    const used = getPaidLeaveCount(leave.employeeId, leave.month, leave.year);
+    if (used + leave.numberOfDays > 1) {
+      return { success: false, message: "Paid leave limit reached for this month (max 1 per month)" };
+    }
+  }
+  const leaves = getLeaves();
+  const newLeave: LeaveRequest = { ...leave, id: crypto.randomUUID(), appliedAt: new Date().toISOString() };
+  set(STORAGE_KEYS.leaves, [...leaves, newLeave]);
+  return { success: true, message: "Leave applied successfully" };
+}
+
+export function updateLeaveStatus(id: string, status: "Approved" | "Rejected") {
+  const leaves = getLeaves().map(l => l.id === id ? { ...l, status } : l);
+  set(STORAGE_KEYS.leaves, leaves);
+  
+  if (status === "Approved") {
+    const leave = leaves.find(l => l.id === id);
+    if (leave) {
+      // Mark attendance as "On Leave" for approved leave dates
+      const from = new Date(leave.fromDate);
+      const to = new Date(leave.toDate);
+      const records: Omit<AttendanceRecord, "id">[] = [];
+      for (let d = new Date(from); d <= to; d.setDate(d.getDate() + 1)) {
+        records.push({
+          employeeId: leave.employeeId,
+          employeeCode: leave.employeeCode,
+          date: d.toISOString().split("T")[0],
+          status: "On Leave",
+          month: d.getMonth() + 1,
+          year: d.getFullYear(),
+        });
+      }
+      markAttendance(records);
+    }
+  }
+}
+
+// JOBS
+export function getJobs(): Job[] { return get<Job>(STORAGE_KEYS.jobs); }
+
+export function addJob(job: Omit<Job, "id">): Job {
+  const jobs = getJobs();
+  const newJob: Job = { ...job, id: crypto.randomUUID() };
+  set(STORAGE_KEYS.jobs, [...jobs, newJob]);
+  return newJob;
+}
+
+export function updateJob(id: string, data: Partial<Job>) {
+  set(STORAGE_KEYS.jobs, getJobs().map(j => j.id === id ? { ...j, ...data } : j));
+}
+
+// APPLICANTS
+export function getApplicants(jobId?: string): Applicant[] {
+  let applicants = get<Applicant>(STORAGE_KEYS.applicants);
+  if (jobId) applicants = applicants.filter(a => a.jobId === jobId);
+  return applicants;
+}
+
+export function addApplicant(app: Omit<Applicant, "id" | "appliedAt">): Applicant {
+  const applicants = getApplicants();
+  const newApp: Applicant = { ...app, id: crypto.randomUUID(), appliedAt: new Date().toISOString() };
+  set(STORAGE_KEYS.applicants, [...applicants, newApp]);
+  return newApp;
+}
+
+export function updateApplicantStatus(id: string, status: Applicant["status"]) {
+  set(STORAGE_KEYS.applicants, getApplicants().map(a => a.id === id ? { ...a, status } : a));
+}
+
+// PAYSLIP
+export function calculatePayslip(employeeId: string, month: number, year: number, hra: number, travelAllowance: number, bonusIncentive: number, pf: number, tax: number): Payslip | null {
+  const emp = getEmployees().find(e => e.id === employeeId);
+  if (!emp) return null;
+
+  const daysInMonth = new Date(year, month, 0).getDate();
+  const attendance = getEmployeeAttendance(employeeId, month, year);
+  
+  const presentDays = attendance.filter(a => a.status === "Present").length;
+  const absentDays = attendance.filter(a => a.status === "Absent").length;
+  const halfDays = attendance.filter(a => a.status === "Half Day").length;
+  const leaveDays = attendance.filter(a => a.status === "On Leave").length;
+  
+  const paidLeaveUsed = getPaidLeaveCount(employeeId, month, year);
+  const paidLeaveBalance = 1 - paidLeaveUsed;
+  
+  const perDaySalary = emp.basicSalary / daysInMonth;
+  const absentDeduction = Math.round(absentDays * perDaySalary);
+  const halfDayDeduction = Math.round(halfDays * (perDaySalary / 2));
+  
+  const totalEarnings = emp.basicSalary + hra + travelAllowance + bonusIncentive;
+  const totalDeductions = pf + tax + absentDeduction + halfDayDeduction;
+  const netSalary = totalEarnings - totalDeductions;
+  
+  return {
+    id: crypto.randomUUID(),
+    employeeId,
+    employeeCode: emp.employeeCode,
+    employeeName: emp.name,
+    department: emp.department,
+    designation: emp.designation,
+    joiningDate: emp.joiningDate,
+    month,
+    year,
+    basicSalary: emp.basicSalary,
+    totalDays: daysInMonth,
+    presentDays: presentDays + halfDays * 0.5 + paidLeaveUsed,
+    absentDays,
+    halfDays,
+    leaveDays,
+    paidLeaveDays: paidLeaveUsed,
+    paidLeaveBalance: Math.max(0, paidLeaveBalance),
+    hra,
+    travelAllowance,
+    bonusIncentive,
+    pf,
+    tax,
+    absentDeduction,
+    halfDayDeduction,
+    totalEarnings,
+    totalDeductions,
+    netSalary,
+    generatedAt: new Date().toISOString(),
+  };
+}
+
+export function savePayslip(payslip: Payslip) {
+  const payslips = get<Payslip>(STORAGE_KEYS.payslips);
+  set(STORAGE_KEYS.payslips, [...payslips.filter(p => !(p.employeeId === payslip.employeeId && p.month === payslip.month && p.year === payslip.year)), payslip]);
+}
+
+export function getPayslip(employeeId: string, month: number, year: number): Payslip | undefined {
+  return get<Payslip>(STORAGE_KEYS.payslips).find(p => p.employeeId === employeeId && p.month === month && p.year === year);
+}
+
+// DASHBOARD
+export function getDashboardSummary() {
+  const employees = getActiveEmployees();
+  const today = new Date().toISOString().split("T")[0];
+  const todayAttendance = get<AttendanceRecord>(STORAGE_KEYS.attendance).filter(a => a.date === today && a.status === "Present").length;
+  const pendingLeaves = getLeaves().filter(l => l.status === "Pending").length;
+  const recentApplicants = get<Applicant>(STORAGE_KEYS.applicants).slice(-5).reverse();
+  
+  return {
+    totalEmployees: employees.length,
+    todayAttendance,
+    pendingLeaves,
+    recentApplicants,
+  };
+}
