@@ -151,7 +151,8 @@ export function updateLeaveStatus(id: string, status: "Approved" | "Rejected") {
   if (status === "Approved") {
     const leave = leaves.find(l => l.id === id);
     if (leave) {
-      // Mark attendance as "On Leave" for approved leave dates
+      // Mark attendance based on leave type
+      const attendanceStatus: AttendanceRecord["status"] = leave.leaveType === "Paid" ? "Paid Leave" : "Unpaid Leave";
       const from = new Date(leave.fromDate);
       const to = new Date(leave.toDate);
       const records: Omit<AttendanceRecord, "id">[] = [];
@@ -160,7 +161,7 @@ export function updateLeaveStatus(id: string, status: "Approved" | "Rejected") {
           employeeId: leave.employeeId,
           employeeCode: leave.employeeCode,
           date: d.toISOString().split("T")[0],
-          status: "On Leave",
+          status: attendanceStatus,
           month: d.getMonth() + 1,
           year: d.getFullYear(),
         });
@@ -213,13 +214,15 @@ export function calculatePayslip(employeeId: string, month: number, year: number
   const presentDays = attendance.filter(a => a.status === "Present").length;
   const absentDays = attendance.filter(a => a.status === "Absent").length;
   const halfDays = attendance.filter(a => a.status === "Half Day").length;
-  const leaveDays = attendance.filter(a => a.status === "On Leave").length;
+  const leaveDays = attendance.filter(a => a.status === "On Leave" || a.status === "Paid Leave" || a.status === "Unpaid Leave").length;
+  const paidLeaveDays = attendance.filter(a => a.status === "Paid Leave").length;
+  const unpaidLeaveDays = attendance.filter(a => a.status === "Unpaid Leave").length;
   
-  const paidLeaveUsed = getPaidLeaveCount(employeeId, month, year);
-  const paidLeaveBalance = 1 - paidLeaveUsed;
+  const paidLeaveBalance = 1 - paidLeaveDays;
   
   const perDaySalary = emp.basicSalary / daysInMonth;
-  const absentDeduction = Math.round(absentDays * perDaySalary);
+  // Unpaid leave and absent days are deducted; Paid leave is NOT deducted
+  const absentDeduction = Math.round((absentDays + unpaidLeaveDays) * perDaySalary);
   const halfDayDeduction = Math.round(halfDays * (perDaySalary / 2));
   
   const totalEarnings = emp.basicSalary + hra + travelAllowance + bonusIncentive;
@@ -238,11 +241,12 @@ export function calculatePayslip(employeeId: string, month: number, year: number
     year,
     basicSalary: emp.basicSalary,
     totalDays: daysInMonth,
-    presentDays: presentDays + halfDays * 0.5 + paidLeaveUsed,
+    presentDays: presentDays + halfDays * 0.5 + paidLeaveDays,
     absentDays,
     halfDays,
     leaveDays,
-    paidLeaveDays: paidLeaveUsed,
+    paidLeaveDays,
+    unpaidLeaveDays,
     paidLeaveBalance: Math.max(0, paidLeaveBalance),
     hra,
     travelAllowance,

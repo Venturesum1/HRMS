@@ -118,6 +118,14 @@
   .payslip-box {
     @apply bg-[hsl(var(--payslip-bg))] border-2 border-[hsl(var(--payslip-border))] max-w-3xl mx-auto p-8;
   }
+
+  .payslip-accent-bar {
+    background-color: hsl(var(--payslip-accent));
+  }
+
+  .payslip-net-bar {
+    background-color: hsl(var(--payslip-header));
+  }
 }
 
 @media print {
@@ -133,7 +141,17 @@
     left: 0;
     top: 0;
     width: 100%;
-    border: none !important;
     box-shadow: none !important;
+    padding: 2rem !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+    color-adjust: exact !important;
+  }
+  .payslip-accent-bar {
+    background-color: hsl(var(--payslip-accent)) !important;
+  }
+  .payslip-net-bar {
+    background-color: hsl(var(--payslip-header)) !important;
+    color: white !important;
   }
 }

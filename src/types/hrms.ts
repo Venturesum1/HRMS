@@ -16,7 +16,7 @@ export interface AttendanceRecord {
   employeeId: string;
   employeeCode: string;
   date: string;
-  status: "Present" | "Absent" | "Half Day" | "On Leave";
+  status: "Present" | "Absent" | "Half Day" | "On Leave" | "Paid Leave" | "Unpaid Leave";
   month: number;
   year: number;
 }
@@ -74,6 +74,7 @@ export interface Payslip {
   halfDays: number;
   leaveDays: number;
   paidLeaveDays: number;
+  unpaidLeaveDays: number;
   paidLeaveBalance: number;
   hra: number;
   travelAllowance: number;

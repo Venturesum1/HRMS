@@ -10,7 +10,7 @@ export default function Employees() {
   const [deptFilter, setDeptFilter] = useState("");
   const [showForm, setShowForm] = useState(false);
   const [editing, setEditing] = useState<Employee | null>(null);
-  const [form, setForm] = useState({ name: "", department: "IT", designation: "", joiningDate: "", contact: "", email: "", basicSalary: 0 });
+  const [form, setForm] = useState({ name: "", department: "IT", designation: "", joiningDate: "", contact: "", email: "", basicSalary: 0, employeeCode: "" });
 
   const refresh = () => setEmployees(getEmployees());
   useEffect(refresh, []);
@@ -23,19 +23,19 @@ export default function Employees() {
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (editing) {
-      updateEmployee(editing.id, form);
+      updateEmployee(editing.id, { ...form, employeeCode: form.employeeCode || editing.employeeCode });
     } else {
       addEmployee(form);
     }
     setShowForm(false);
     setEditing(null);
-    setForm({ name: "", department: "IT", designation: "", joiningDate: "", contact: "", email: "", basicSalary: 0 });
+    setForm({ name: "", department: "IT", designation: "", joiningDate: "", contact: "", email: "", basicSalary: 0, employeeCode: "" });
     refresh();
   };
 
   const handleEdit = (emp: Employee) => {
     setEditing(emp);
-    setForm({ name: emp.name, department: emp.department, designation: emp.designation, joiningDate: emp.joiningDate, contact: emp.contact, email: emp.email, basicSalary: emp.basicSalary });
+    setForm({ name: emp.name, department: emp.department, designation: emp.designation, joiningDate: emp.joiningDate, contact: emp.contact, email: emp.email, basicSalary: emp.basicSalary, employeeCode: emp.employeeCode });
     setShowForm(true);
   };
 
@@ -45,7 +45,7 @@ export default function Employees() {
     <Layout>
       <div className="flex items-center justify-between mb-6">
         <h2 className="text-2xl font-bold text-foreground">Employees</h2>
-        <button onClick={() => { setShowForm(true); setEditing(null); setForm({ name: "", department: "IT", designation: "", joiningDate: "", contact: "", email: "", basicSalary: 0 }); }}
+        <button onClick={() => { setShowForm(true); setEditing(null); setForm({ name: "", department: "IT", designation: "", joiningDate: "", contact: "", email: "", basicSalary: 0, employeeCode: "" }); }}
           className="flex items-center gap-2 px-4 py-2 rounded-lg bg-primary text-primary-foreground font-medium text-sm hover:opacity-90 transition-opacity">
           <Plus size={16} /> Add Employee
         </button>
@@ -100,6 +100,10 @@ export default function Employees() {
             </div>
             <form onSubmit={handleSubmit} className="space-y-4">
               <div className="grid grid-cols-2 gap-4">
+                {editing && (
+                  <div><label className="text-sm font-medium text-foreground block mb-1">Employee Code</label>
+                    <input required value={form.employeeCode} onChange={e => setForm({...form, employeeCode: e.target.value})} className="w-full px-3 py-2 rounded-lg border border-input bg-background text-foreground text-sm outline-none focus:ring-2 focus:ring-accent" /></div>
+                )}
                 <div><label className="text-sm font-medium text-foreground block mb-1">Full Name</label>
                   <input required value={form.name} onChange={e => setForm({...form, name: e.target.value})} className="w-full px-3 py-2 rounded-lg border border-input bg-background text-foreground text-sm outline-none focus:ring-2 focus:ring-accent" /></div>
                 <div><label className="text-sm font-medium text-foreground block mb-1">Department</label>

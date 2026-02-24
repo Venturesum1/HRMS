@@ -98,7 +98,7 @@ export default function PayslipPage() {
 
           <div ref={payslipRef} className="payslip-box" style={{ fontFamily: "'Inter', sans-serif" }}>
             {/* Top red border */}
-            <div className="h-2 bg-[hsl(var(--payslip-accent))] -mx-8 -mt-8 mb-6 rounded-t" />
+            <div className="payslip-accent-bar h-2 -mx-8 -mt-8 mb-6 rounded-t" />
 
             {/* Header */}
             <div className="flex items-start justify-between mb-2">
@@ -151,7 +151,8 @@ export default function PayslipPage() {
                       ["Total Days", String(payslip.totalDays)],
                       ["Present Days", String(payslip.presentDays)],
                       ["Leaves", String(payslip.leaveDays)],
-                      ["Paid leave", String(payslip.paidLeaveDays)],
+                      ["Paid Leave", String(payslip.paidLeaveDays)],
+                      ["Unpaid Leave", String(payslip.unpaidLeaveDays)],
                     ].map(([label, val]) => (
                       <tr key={label} className="border-b border-foreground">
                         <td className="p-2 text-sm text-muted-foreground border-r border-foreground">{label}</td>
@@ -186,7 +187,7 @@ export default function PayslipPage() {
               </div>
 
               <div className="flex items-end">
-                <div className="w-full bg-[hsl(var(--payslip-header))] text-[hsl(var(--primary-foreground))] px-4 py-3 rounded flex items-center justify-between">
+                <div className="payslip-net-bar w-full px-4 py-3 rounded flex items-center justify-between text-[hsl(var(--primary-foreground))]">
                   <span className="text-base font-bold">Net Salary Received</span>
                   <span className="text-lg font-black">Rs. {formatCurrency(payslip.netSalary)}</span>
                 </div>
@@ -197,7 +198,7 @@ export default function PayslipPage() {
             <div className="text-center mt-8 mb-2">
               <p className="text-sm italic text-muted-foreground">This is system generated payslip no signature required</p>
             </div>
-            <div className="h-2 bg-[hsl(var(--payslip-accent))] -mx-8 -mb-8 rounded-b" />
+            <div className="payslip-accent-bar h-2 -mx-8 -mb-8 rounded-b" />
           </div>
         </>
       )}

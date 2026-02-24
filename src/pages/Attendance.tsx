@@ -82,19 +82,30 @@ export default function Attendance() {
     const dateStr = `${reportYear}-${String(reportMonth).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
     const rec = reportData.find(r => r.employeeId === empId && r.date === dateStr);
     if (!rec) return <span className="text-muted-foreground">-</span>;
-    const colors: Record<string, string> = { Present: "text-success font-bold", Absent: "text-destructive font-bold", "Half Day": "text-warning font-bold", "On Leave": "text-info font-bold" };
-    const labels: Record<string, string> = { Present: "P", Absent: "A", "Half Day": "H", "On Leave": "L" };
+    const colors: Record<string, string> = { Present: "text-success font-bold", Absent: "text-destructive font-bold", "Half Day": "text-warning font-bold", "On Leave": "text-info font-bold", "Paid Leave": "text-info font-bold", "Unpaid Leave": "text-destructive font-bold" };
+    const labels: Record<string, string> = { Present: "P", Absent: "A", "Half Day": "H", "On Leave": "L", "Paid Leave": "PL", "Unpaid Leave": "UL" };
     return <span className={colors[rec.status] || ""}>{labels[rec.status] || "-"}</span>;
   };
 
   const getMonthSummary = (empId: string) => {
     const records = reportData.filter(r => r.employeeId === empId);
-    return {
-      present: records.filter(r => r.status === "Present").length,
-      absent: records.filter(r => r.status === "Absent").length,
-      halfDay: records.filter(r => r.status === "Half Day").length,
-      leave: records.filter(r => r.status === "On Leave").length,
-    };
+    const emp = employees.find(e => e.id === empId);
+    const basicSalary = emp?.basicSalary || 0;
+    const perDay = basicSalary / daysInMonth;
+
+    const present = records.filter(r => r.status === "Present").length;
+    const absent = records.filter(r => r.status === "Absent").length;
+    const halfDay = records.filter(r => r.status === "Half Day").length;
+    const leave = records.filter(r => r.status === "On Leave").length;
+    const paidLeave = records.filter(r => r.status === "Paid Leave").length;
+    const unpaidLeave = records.filter(r => r.status === "Unpaid Leave").length;
+
+    const absentDeduction = Math.round((absent + unpaidLeave) * perDay);
+    const halfDayDeduction = Math.round(halfDay * (perDay / 2));
+    const totalDeduction = absentDeduction + halfDayDeduction;
+    const payable = basicSalary - totalDeduction;
+
+    return { present, absent, halfDay, leave, paidLeave, unpaidLeave, basicSalary, perDay, absentDeduction, halfDayDeduction, totalDeduction, payable };
   };
 
   const tabs = [
@@ -139,7 +150,7 @@ export default function Attendance() {
                     <select value={marks[emp.id] || "Present"} onChange={e => setMarks({...marks, [emp.id]: e.target.value as AttendanceRecord["status"]})}
                       className="px-3 py-1.5 rounded-lg border border-input bg-card text-foreground text-sm outline-none">
                       <option value="Present">Present</option><option value="Absent">Absent</option>
-                      <option value="Half Day">Half Day</option><option value="On Leave">On Leave</option>
+                      <option value="Half Day">Half Day</option><option value="Paid Leave">Paid Leave</option><option value="Unpaid Leave">Unpaid Leave</option>
                     </select>
                   </td>
                 </tr>
@@ -170,7 +181,8 @@ export default function Attendance() {
               <tr className="table-header">
                 <th className="p-2 text-left sticky left-0 bg-primary z-10">Employee</th>
                 {dayNumbers.map(d => <th key={d} className="p-2 text-center min-w-[28px]">{d}</th>)}
-                <th className="p-2 text-center">P</th><th className="p-2 text-center">A</th><th className="p-2 text-center">H</th><th className="p-2 text-center">L</th>
+                <th className="p-2 text-center">P</th><th className="p-2 text-center">A</th><th className="p-2 text-center">H</th><th className="p-2 text-center">L</th><th className="p-2 text-center">PL</th><th className="p-2 text-center">UL</th>
+                <th className="p-2 text-center bg-accent/20">Basic ₹</th><th className="p-2 text-center bg-accent/20">Per Day ₹</th><th className="p-2 text-center bg-destructive/20">Deduction ₹</th><th className="p-2 text-center bg-success/20">Payable ₹</th>
               </tr>
             </thead>
             <tbody>
@@ -184,6 +196,12 @@ export default function Attendance() {
                     <td className="p-2 text-center font-bold text-destructive">{s.absent}</td>
                     <td className="p-2 text-center font-bold text-warning">{s.halfDay}</td>
                     <td className="p-2 text-center font-bold text-info">{s.leave}</td>
+                    <td className="p-2 text-center font-bold text-info">{s.paidLeave}</td>
+                    <td className="p-2 text-center font-bold text-destructive">{s.unpaidLeave}</td>
+                    <td className="p-2 text-center font-semibold text-foreground bg-accent/10">₹{s.basicSalary.toLocaleString()}</td>
+                    <td className="p-2 text-center text-muted-foreground bg-accent/10">₹{Math.round(s.perDay).toLocaleString()}</td>
+                    <td className="p-2 text-center font-semibold text-destructive bg-destructive/10">₹{s.totalDeduction.toLocaleString()}</td>
+                    <td className="p-2 text-center font-bold text-success bg-success/10">₹{s.payable.toLocaleString()}</td>
                   </tr>
                 );
               })}
