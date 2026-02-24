@@ -89,4 +89,4 @@ export interface Payslip {
   generatedAt: string;
 }
 
-export const DEPARTMENTS = ["IT", "HR", "Finance", "Sales", "Marketing", "Operations"];
+export const DEPARTMENTS = ["IT", "HR", "Finance", "Sales", "Marketing", "Operations","Design"];

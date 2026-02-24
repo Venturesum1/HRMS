@@ -23,11 +23,29 @@ function set<T>(key: string, data: T[]) {
 
 // SEED DATA
 const seedEmployees: Employee[] = [
-  { id: "1", employeeCode: "EMP001", name: "Rahul Sharma", department: "IT", designation: "Software Developer", joiningDate: "2023-01-15", contact: "9876543210", email: "rahul@webtech99.com", basicSalary: 30000, status: "active" },
-  { id: "2", employeeCode: "EMP002", name: "Priya Mehta", department: "Marketing", designation: "Content Writer", joiningDate: "2023-03-01", contact: "9876543211", email: "priya@webtech99.com", basicSalary: 25000, status: "active" },
-  { id: "3", employeeCode: "EMP003", name: "Amisha Patel", department: "Marketing", designation: "Content Writer", joiningDate: "2025-09-01", contact: "9876543212", email: "amisha@webtech99.com", basicSalary: 16000, status: "active" },
-  { id: "4", employeeCode: "EMP004", name: "Vikram Singh", department: "Finance", designation: "Accountant", joiningDate: "2022-06-10", contact: "9876543213", email: "vikram@webtech99.com", basicSalary: 28000, status: "active" },
-  { id: "5", employeeCode: "EMP005", name: "Neha Gupta", department: "HR", designation: "HR Executive", joiningDate: "2024-01-20", contact: "9876543214", email: "neha@webtech99.com", basicSalary: 22000, status: "active" },
+  { id: "1", employeeCode: "EMP001", name: "Neha Kanwar", department: "Marketing", designation: "SEO Team Lead", joiningDate: "2025-08-21", contact: "9876543201", email: "neha.kanwar@webtech99.com", basicSalary: 35000, status: "active" },
+
+  { id: "2", employeeCode: "EMP002", name: "Apurva Sood", department: "Marketing", designation: "SEO Executive", joiningDate: "2025-09-11", contact: "9876543202", email: "apurva@webtech99.com", basicSalary: 22000, status: "active" },
+
+  { id: "3", employeeCode: "EMP003", name: "Munish", department: "Marketing", designation: "SEO Executive", joiningDate: "2025-10-07", contact: "9876543203", email: "munish@webtech99.com", basicSalary: 22000, status: "active" },
+
+  { id: "4", employeeCode: "EMP004", name: "Rajdeep", department: "Marketing", designation: "Content Writer", joiningDate: "2025-12-15", contact: "9876543204", email: "rajdeep@webtech99.com", basicSalary: 18000, status: "active" },
+
+  { id: "5", employeeCode: "EMP005", name: "Amisha", department: "Marketing", designation: "Content Writer", joiningDate: "2025-09-01", contact: "9876543205", email: "amisha@webtech99.com", basicSalary: 18000, status: "active" },
+
+  { id: "6", employeeCode: "EMP006", name: "Harman", department: "Design", designation: "Web Designer", joiningDate: "2025-05-06", contact: "9876543206", email: "harman@webtech99.com", basicSalary: 25000, status: "active" },
+
+  { id: "7", employeeCode: "EMP007", name: "Parvinder Singh", department: "Design", designation: "Web Designer", joiningDate: "2025-11-11", contact: "9876543207", email: "parvinder@webtech99.com", basicSalary: 25000, status: "active" },
+
+  { id: "8", employeeCode: "EMP008", name: "Maninder Singh", department: "IT", designation: "Software Engineer", joiningDate: "2025-01-10", contact: "9876543208", email: "maninder@webtech99.com", basicSalary: 40000, status: "active" },
+
+  { id: "9", employeeCode: "EMP009", name: "Jashandeep Singh", department: "Design", designation: "UI/UX Designer", joiningDate: "2025-03-03", contact: "9876543209", email: "jashandeep@webtech99.com", basicSalary: 30000, status: "active" },
+
+  { id: "10", employeeCode: "EMP010", name: "Vikas", department: "Sales", designation: "Business Development Executive", joiningDate: "2025-11-17", contact: "9876543210", email: "vikas@webtech99.com", basicSalary: 23000, status: "active" },
+
+  { id: "11", employeeCode: "EMP011", name: "Ritika", department: "Sales", designation: "Business Development Executive", joiningDate: "2025-03-20", contact: "9876543211", email: "ritika@webtech99.com", basicSalary: 23000, status: "active" },
+
+  { id: "12", employeeCode: "EMP012", name: "Taniya", department: "HR", designation: "HR Executive", joiningDate: "2025-12-08", contact: "9876543212", email: "taniya@webtech99.com", basicSalary: 20000, status: "active" },
 ];
 
 function initSeed() {
