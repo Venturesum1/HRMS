@@ -314,6 +314,77 @@ export function getPayslip(employeeId: string, month: number, year: number): Pay
   return get<Payslip>(STORAGE_KEYS.payslips).find(p => p.employeeId === employeeId && p.month === month && p.year === year);
 }
 
+// FINAL SETTLEMENT
+export function calculateFinalSettlement(employeeId: string, startDate: string, endDate: string, hra: number, travelAllowance: number, bonusIncentive: number, pf: number, tax: number): Payslip | null {
+  const emp = getEmployees().find(e => e.id === employeeId);
+  if (!emp) return null;
+
+  const start = new Date(startDate);
+  const end = new Date(endDate);
+  const month = start.getMonth() + 1;
+  const year = start.getFullYear();
+  const daysInMonth = new Date(year, month, 0).getDate();
+
+  // Count calendar days in the period (inclusive)
+  const periodDays = Math.round((end.getTime() - start.getTime()) / (1000 * 60 * 60 * 24)) + 1;
+
+  // Fetch attendance records within the date range
+  const allAttendance = get<AttendanceRecord>(STORAGE_KEYS.attendance);
+  const records = allAttendance.filter(a => a.employeeId === employeeId && a.date >= startDate && a.date <= endDate);
+
+  const presentDays = records.filter(a => a.status === "Present").length;
+  const absentDays = records.filter(a => a.status === "Absent").length;
+  const halfDays = records.filter(a => a.status === "Half Day").length;
+  const leaveDays = records.filter(a => a.status === "On Leave" || a.status === "Paid Leave" || a.status === "Unpaid Leave").length;
+  const paidLeaveDays = records.filter(a => a.status === "Paid Leave").length;
+  const unpaidLeaveDays = records.filter(a => a.status === "Unpaid Leave").length;
+
+  const perDaySalary = emp.basicSalary / daysInMonth;
+  const effectiveWorkedDays = presentDays + (halfDays * 0.5) + paidLeaveDays;
+
+  // Pro-rate salary based on worked days
+  const earnedBasic = Math.round(effectiveWorkedDays * perDaySalary);
+  const totalEarnings = earnedBasic + hra + travelAllowance + bonusIncentive;
+  const totalDeductions = pf + tax;
+  const netSalary = totalEarnings - totalDeductions;
+
+  return {
+    id: crypto.randomUUID(),
+    employeeId,
+    employeeCode: emp.employeeCode,
+    employeeName: emp.name,
+    department: emp.department,
+    designation: emp.designation,
+    joiningDate: emp.joiningDate,
+    month,
+    year,
+    basicSalary: emp.basicSalary,
+    totalDays: periodDays,
+    presentDays: effectiveWorkedDays,
+    absentDays,
+    halfDays,
+    leaveDays,
+    paidLeaveDays,
+    unpaidLeaveDays,
+    paidLeaveBalance: Math.max(0, 1 - paidLeaveDays),
+    hra,
+    travelAllowance,
+    bonusIncentive,
+    pf,
+    tax,
+    absentDeduction: 0,
+    halfDayDeduction: 0,
+    totalEarnings,
+    totalDeductions,
+    netSalary,
+    generatedAt: new Date().toISOString(),
+    isFinalSettlement: true,
+    periodStartDate: startDate,
+    periodEndDate: endDate,
+    workedDays: effectiveWorkedDays,
+  };
+}
+
 // DASHBOARD
 export function getDashboardSummary() {
   const employees = getActiveEmployees();

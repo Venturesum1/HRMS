@@ -87,6 +87,10 @@ export interface Payslip {
   totalDeductions: number;
   netSalary: number;
   generatedAt: string;
+  isFinalSettlement?: boolean;
+  periodStartDate?: string;
+  periodEndDate?: string;
+  workedDays?: number;
 }
 
 export const DEPARTMENTS = ["IT", "HR", "Finance", "Sales", "Marketing", "Operations","Design"];
