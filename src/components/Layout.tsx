@@ -1,7 +1,7 @@
 import { ReactNode } from "react";
 import { NavLink, useLocation } from "react-router-dom";
 import { useAuth } from "@/hooks/useAuth";
-import { LayoutDashboard, Users, Briefcase, CalendarCheck, FileText, LogOut } from "lucide-react";
+import { LayoutDashboard, Users, Briefcase, CalendarCheck, FileText, FileSignature, LogOut } from "lucide-react";
 
 const navItems = [
   { to: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
@@ -9,6 +9,7 @@ const navItems = [
   { to: "/recruitment", label: "Recruitment", icon: Briefcase },
   { to: "/attendance", label: "Attendance & Leave", icon: CalendarCheck },
   { to: "/payslip", label: "Payslip", icon: FileText },
+  { to: "/letters", label: "Letter Generator", icon: FileSignature },
 ];
 
 export default function Layout({ children }: { children: ReactNode }) {

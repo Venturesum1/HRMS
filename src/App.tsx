@@ -11,6 +11,7 @@ import Recruitment from "./pages/Recruitment";
 import Attendance from "./pages/Attendance";
 import PayslipPage from "./pages/PayslipPage";
 import NotFound from "./pages/NotFound";
+import LetterGenerator from "./pages/LetterGenerator";
 
 const queryClient = new QueryClient();
 
@@ -31,6 +32,7 @@ function AppRoutes() {
       <Route path="/recruitment" element={<ProtectedRoute><Recruitment /></ProtectedRoute>} />
       <Route path="/attendance" element={<ProtectedRoute><Attendance /></ProtectedRoute>} />
       <Route path="/payslip" element={<ProtectedRoute><PayslipPage /></ProtectedRoute>} />
+      <Route path="/letters" element={<ProtectedRoute><LetterGenerator /></ProtectedRoute>} />
       <Route path="*" element={<NotFound />} />
     </Routes>
   );
