@@ -24,7 +24,7 @@ export default function Login() {
       <div className="bg-card rounded-xl shadow-2xl p-8 w-full max-w-md animate-fade-in">
         <div className="text-center mb-8">
           <h1 className="text-3xl font-black text-foreground">
-            WEB<span className="text-accent">TECH</span>99
+            TECH<span className="text-accent">VIEW</span>
           </h1>
           <p className="text-muted-foreground text-sm mt-2">HRMS Portal Login</p>
         </div>

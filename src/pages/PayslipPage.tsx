@@ -151,7 +151,7 @@ export default function PayslipPage() {
             {/* Header */}
             <div className="flex items-start justify-between mb-2">
               <h1 className="text-2xl font-black text-[hsl(var(--payslip-header))]">
-                WEB<span className="text-[hsl(var(--payslip-accent))]">TECH</span>99
+                TECH<span className="text-[hsl(var(--payslip-accent))]">VIEW</span>
               </h1>
               <div className="text-center">
                 <h2 className="text-2xl font-black tracking-wider text-[hsl(var(--payslip-header))] uppercase" style={{ fontFamily: "'Playfair Display', serif" }}>

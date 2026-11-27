@@ -23,54 +23,54 @@ function set<T>(key: string, data: T[]) {
 
 // SEED DATA
 // const seedEmployees: Employee[] = [
-//   { id: "1", employeeCode: "EMP001", name: "Neha Kanwar", department: "Marketing", designation: "SEO Team Lead", joiningDate: "2025-08-21", contact: "9876543201", email: "neha.kanwar@webtech99.com", basicSalary: 35000, status: "active" },
+//   { id: "1", employeeCode: "EMP001", name: "Neha Kanwar", department: "Marketing", designation: "SEO Team Lead", joiningDate: "2025-08-21", contact: "9876543201", email: "neha.kanwar@techview.com", basicSalary: 35000, status: "active" },
 
-//   { id: "2", employeeCode: "EMP002", name: "Apurva Sood", department: "Marketing", designation: "SEO Executive", joiningDate: "2025-09-11", contact: "9876543202", email: "apurva@webtech99.com", basicSalary: 22000, status: "active" },
+//   { id: "2", employeeCode: "EMP002", name: "Apurva Sood", department: "Marketing", designation: "SEO Executive", joiningDate: "2025-09-11", contact: "9876543202", email: "apurva@techview.com", basicSalary: 22000, status: "active" },
 
-//   { id: "3", employeeCode: "EMP003", name: "Munish", department: "Marketing", designation: "SEO Executive", joiningDate: "2025-10-07", contact: "9876543203", email: "munish@webtech99.com", basicSalary: 22000, status: "active" },
+//   { id: "3", employeeCode: "EMP003", name: "Munish", department: "Marketing", designation: "SEO Executive", joiningDate: "2025-10-07", contact: "9876543203", email: "munish@techview.com", basicSalary: 22000, status: "active" },
 
-//   { id: "4", employeeCode: "EMP004", name: "Rajdeep", department: "Marketing", designation: "Content Writer", joiningDate: "2025-12-15", contact: "9876543204", email: "rajdeep@webtech99.com", basicSalary: 18000, status: "active" },
+//   { id: "4", employeeCode: "EMP004", name: "Rajdeep", department: "Marketing", designation: "Content Writer", joiningDate: "2025-12-15", contact: "9876543204", email: "rajdeep@techview.com", basicSalary: 18000, status: "active" },
 
-//   { id: "5", employeeCode: "EMP005", name: "Amisha", department: "Marketing", designation: "Content Writer", joiningDate: "2025-09-01", contact: "9876543205", email: "amisha@webtech99.com", basicSalary: 18000, status: "active" },
+//   { id: "5", employeeCode: "EMP005", name: "Amisha", department: "Marketing", designation: "Content Writer", joiningDate: "2025-09-01", contact: "9876543205", email: "amisha@techview.com", basicSalary: 18000, status: "active" },
 
-//   { id: "6", employeeCode: "EMP006", name: "Harman", department: "Design", designation: "Web Designer", joiningDate: "2025-05-06", contact: "9876543206", email: "harman@webtech99.com", basicSalary: 25000, status: "active" },
+//   { id: "6", employeeCode: "EMP006", name: "Harman", department: "Design", designation: "Web Designer", joiningDate: "2025-05-06", contact: "9876543206", email: "harman@techview.com", basicSalary: 25000, status: "active" },
 
-//   { id: "7", employeeCode: "EMP007", name: "Parvinder Singh", department: "Design", designation: "Web Designer", joiningDate: "2025-11-11", contact: "9876543207", email: "parvinder@webtech99.com", basicSalary: 25000, status: "active" },
+//   { id: "7", employeeCode: "EMP007", name: "Parvinder Singh", department: "Design", designation: "Web Designer", joiningDate: "2025-11-11", contact: "9876543207", email: "parvinder@techview.com", basicSalary: 25000, status: "active" },
 
-//   { id: "8", employeeCode: "EMP008", name: "Maninder Singh", department: "IT", designation: "Software Engineer", joiningDate: "2025-01-10", contact: "9876543208", email: "maninder@webtech99.com", basicSalary: 40000, status: "active" },
+//   { id: "8", employeeCode: "EMP008", name: "Maninder Singh", department: "IT", designation: "Software Engineer", joiningDate: "2025-01-10", contact: "9876543208", email: "maninder@techview.com", basicSalary: 40000, status: "active" },
 
-//   { id: "9", employeeCode: "EMP009", name: "Jashandeep Singh", department: "Design", designation: "UI/UX Designer", joiningDate: "2025-03-03", contact: "9876543209", email: "jashandeep@webtech99.com", basicSalary: 30000, status: "active" },
+//   { id: "9", employeeCode: "EMP009", name: "Jashandeep Singh", department: "Design", designation: "UI/UX Designer", joiningDate: "2025-03-03", contact: "9876543209", email: "jashandeep@techview.com", basicSalary: 30000, status: "active" },
 
-//   { id: "10", employeeCode: "EMP010", name: "Vikas", department: "Sales", designation: "Business Development Executive", joiningDate: "2025-11-17", contact: "9876543210", email: "vikas@webtech99.com", basicSalary: 23000, status: "active" },
+//   { id: "10", employeeCode: "EMP010", name: "Vikas", department: "Sales", designation: "Business Development Executive", joiningDate: "2025-11-17", contact: "9876543210", email: "vikas@techview.com", basicSalary: 23000, status: "active" },
 
-//   { id: "11", employeeCode: "EMP011", name: "Ritika", department: "Sales", designation: "Business Development Executive", joiningDate: "2025-03-20", contact: "9876543211", email: "ritika@webtech99.com", basicSalary: 23000, status: "active" },
+//   { id: "11", employeeCode: "EMP011", name: "Ritika", department: "Sales", designation: "Business Development Executive", joiningDate: "2025-03-20", contact: "9876543211", email: "ritika@techview.com", basicSalary: 23000, status: "active" },
 
-//   { id: "12", employeeCode: "EMP012", name: "Taniya", department: "HR", designation: "HR Executive", joiningDate: "2025-12-08", contact: "9876543212", email: "taniya@webtech99.com", basicSalary: 20000, status: "active" },
+//   { id: "12", employeeCode: "EMP012", name: "Taniya", department: "HR", designation: "HR Executive", joiningDate: "2025-12-08", contact: "9876543212", email: "taniya@techview.com", basicSalary: 20000, status: "active" },
 // ];
 const seedEmployees: Employee[] = [
-  { id: "1", employeeCode: "EMP001", name: "Aarav Sharma", department: "Marketing", designation: "SEO Team Lead", joiningDate: "2025-08-21", contact: "9876543201", email: "aarav.sharma@webtech99.com", basicSalary: 35000, status: "active" },
+  { id: "1", employeeCode: "EMP001", name: "Aarav Sharma", department: "Marketing", designation: "SEO Team Lead", joiningDate: "2025-08-21", contact: "9876543201", email: "aarav.sharma@techview.com", basicSalary: 35000, status: "active" },
 
-  { id: "2", employeeCode: "EMP002", name: "Ishita Verma", department: "Marketing", designation: "SEO Executive", joiningDate: "2025-09-11", contact: "9876543202", email: "ishita.verma@webtech99.com", basicSalary: 22000, status: "active" },
+  { id: "2", employeeCode: "EMP002", name: "Ishita Verma", department: "Marketing", designation: "SEO Executive", joiningDate: "2025-09-11", contact: "9876543202", email: "ishita.verma@techview.com", basicSalary: 22000, status: "active" },
 
-  { id: "3", employeeCode: "EMP003", name: "Rohan Mehta", department: "Marketing", designation: "SEO Executive", joiningDate: "2025-10-07", contact: "9876543203", email: "rohan.mehta@webtech99.com", basicSalary: 22000, status: "active" },
+  { id: "3", employeeCode: "EMP003", name: "Rohan Mehta", department: "Marketing", designation: "SEO Executive", joiningDate: "2025-10-07", contact: "9876543203", email: "rohan.mehta@techview.com", basicSalary: 22000, status: "active" },
 
-  { id: "4", employeeCode: "EMP004", name: "Sneha Kapoor", department: "Marketing", designation: "Content Writer", joiningDate: "2025-12-15", contact: "9876543204", email: "sneha.kapoor@webtech99.com", basicSalary: 18000, status: "active" },
+  { id: "4", employeeCode: "EMP004", name: "Sneha Kapoor", department: "Marketing", designation: "Content Writer", joiningDate: "2025-12-15", contact: "9876543204", email: "sneha.kapoor@techview.com", basicSalary: 18000, status: "active" },
 
-  { id: "5", employeeCode: "EMP005", name: "Kunal Malhotra", department: "Marketing", designation: "Content Writer", joiningDate: "2025-09-01", contact: "9876543205", email: "kunal.malhotra@webtech99.com", basicSalary: 18000, status: "active" },
+  { id: "5", employeeCode: "EMP005", name: "Kunal Malhotra", department: "Marketing", designation: "Content Writer", joiningDate: "2025-09-01", contact: "9876543205", email: "kunal.malhotra@techview.com", basicSalary: 18000, status: "active" },
 
-  { id: "6", employeeCode: "EMP006", name: "Aditya Nair", department: "Design", designation: "Web Designer", joiningDate: "2025-05-06", contact: "9876543206", email: "aditya.nair@webtech99.com", basicSalary: 25000, status: "active" },
+  { id: "6", employeeCode: "EMP006", name: "Aditya Nair", department: "Design", designation: "Web Designer", joiningDate: "2025-05-06", contact: "9876543206", email: "aditya.nair@techview.com", basicSalary: 25000, status: "active" },
 
-  { id: "7", employeeCode: "EMP007", name: "Pooja Reddy", department: "Design", designation: "Web Designer", joiningDate: "2025-11-11", contact: "9876543207", email: "pooja.reddy@webtech99.com", basicSalary: 25000, status: "active" },
+  { id: "7", employeeCode: "EMP007", name: "Pooja Reddy", department: "Design", designation: "Web Designer", joiningDate: "2025-11-11", contact: "9876543207", email: "pooja.reddy@techview.com", basicSalary: 25000, status: "active" },
 
-  { id: "8", employeeCode: "EMP008", name: "Arjun Pillai", department: "IT", designation: "Software Engineer", joiningDate: "2025-01-10", contact: "9876543208", email: "arjun.pillai@webtech99.com", basicSalary: 40000, status: "active" },
+  { id: "8", employeeCode: "EMP008", name: "Arjun Pillai", department: "IT", designation: "Software Engineer", joiningDate: "2025-01-10", contact: "9876543208", email: "arjun.pillai@techview.com", basicSalary: 40000, status: "active" },
 
-  { id: "9", employeeCode: "EMP009", name: "Meera Iyer", department: "Design", designation: "UI/UX Designer", joiningDate: "2025-03-03", contact: "9876543209", email: "meera.iyer@webtech99.com", basicSalary: 30000, status: "active" },
+  { id: "9", employeeCode: "EMP009", name: "Meera Iyer", department: "Design", designation: "UI/UX Designer", joiningDate: "2025-03-03", contact: "9876543209", email: "meera.iyer@techview.com", basicSalary: 30000, status: "active" },
 
-  { id: "10", employeeCode: "EMP010", name: "Devansh Gupta", department: "Sales", designation: "Business Development Executive", joiningDate: "2025-11-17", contact: "9876543210", email: "devansh.gupta@webtech99.com", basicSalary: 23000, status: "active" },
+  { id: "10", employeeCode: "EMP010", name: "Devansh Gupta", department: "Sales", designation: "Business Development Executive", joiningDate: "2025-11-17", contact: "9876543210", email: "devansh.gupta@techview.com", basicSalary: 23000, status: "active" },
 
-  { id: "11", employeeCode: "EMP011", name: "Ananya Desai", department: "Sales", designation: "Business Development Executive", joiningDate: "2025-03-20", contact: "9876543211", email: "ananya.desai@webtech99.com", basicSalary: 23000, status: "active" },
+  { id: "11", employeeCode: "EMP011", name: "Ananya Desai", department: "Sales", designation: "Business Development Executive", joiningDate: "2025-03-20", contact: "9876543211", email: "ananya.desai@techview.com", basicSalary: 23000, status: "active" },
 
-  { id: "12", employeeCode: "EMP012", name: "Rahul Choudhary", department: "HR", designation: "HR Executive", joiningDate: "2025-12-08", contact: "9876543212", email: "rahul.choudhary@webtech99.com", basicSalary: 20000, status: "active" },
+  { id: "12", employeeCode: "EMP012", name: "Rahul Choudhary", department: "HR", designation: "HR Executive", joiningDate: "2025-12-08", contact: "9876543212", email: "rahul.choudhary@techview.com", basicSalary: 20000, status: "active" },
 ];
 
 function initSeed() {

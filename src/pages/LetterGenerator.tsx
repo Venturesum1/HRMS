@@ -2,7 +2,6 @@ import { useMemo, useRef, useState } from "react";
 import html2canvas from "html2canvas";
 import jsPDF from "jspdf";
 import { Download, Eye, FileSignature, Globe, MapPin, Phone, Printer } from "lucide-react";
-import webtech99Logo from "@/assets/webtech99-logo.png";
 
 import Layout from "@/components/Layout";
 import { Button } from "@/components/ui/button";
@@ -106,7 +105,7 @@ function LetterHeadDecor() {
 function LetterFooter() {
   return (
     <div className="mt-auto flex items-end justify-between gap-8 pt-12 text-primary">
-      <p className="text-[15px] font-bold">Webtech99 Solutions LLP</p>
+      <p className="text-[15px] font-bold">Techview Solutions LLP</p>
       <div className="space-y-2 text-right text-[11px] leading-snug">
         <div className="flex items-center justify-end gap-2">
           <span>+91 88040 00048</span>
@@ -115,7 +114,7 @@ function LetterFooter() {
           </span>
         </div>
         <div className="flex items-center justify-end gap-2">
-          <span>HR@WEBTECH99.COM</span>
+          <span>HR@TECHVIEW.COM</span>
           <span className="flex h-5 w-5 items-center justify-center rounded-md bg-accent">
             <Globe size={11} className="text-accent-foreground" />
           </span>
@@ -150,7 +149,7 @@ function OfferLetterPreview({ form, salaryInWords }: { form: OfferForm; salaryIn
         <p className="text-[12px] font-bold">Dear {getFirstName(form.fullName)},</p>
 
         <p className="text-justify text-[12px] leading-[1.6]">
-          We are pleased to extend an offer of employment to you for the position of {form.position || "[Position]"} at Webtech99 Solutions LLP. Based on your experience and interview, We believe you will be a valuable addition to our team.
+          We are pleased to extend an offer of employment to you for the position of {form.position || "[Position]"} at Techview Solutions LLP. Based on your experience and interview, We believe you will be a valuable addition to our team.
         </p>
 
         <p className="text-justify text-[12px] leading-[1.6]">
@@ -162,7 +161,7 @@ function OfferLetterPreview({ form, salaryInWords }: { form: OfferForm; salaryIn
         </p>
 
         <p className="text-justify text-[12px] leading-[1.6]">
-          We are excited about the possibility of you joining Webtech 99 and contributing to our mission of delivering innovative digital solutions.
+          We are excited about the possibility of you joining Techview and contributing to our mission of delivering innovative digital solutions.
         </p>
 
         <div className="pt-6">
@@ -199,7 +198,7 @@ function ExperienceLetterPreview({ form }: { form: ExperienceForm }) {
         <p className="text-[12px]">To Whom It May Concern,</p>
 
         <p className="text-justify text-[12px] leading-[1.6]">
-          This is to certify that {form.salutation} {form.fullName || "[Full Name]"} was employed at WebTech 99 as a <strong>{form.position || "[Position]"}</strong> from <strong>{formatLongDate(form.joiningDate) || "[Date of Joining]"}</strong> to <strong>{formatLongDate(form.lastWorkingDate) || "[Last Working Date]"}</strong>.
+          This is to certify that {form.salutation} {form.fullName || "[Full Name]"} was employed at Techview as a <strong>{form.position || "[Position]"}</strong> from <strong>{formatLongDate(form.joiningDate) || "[Date of Joining]"}</strong> to <strong>{formatLongDate(form.lastWorkingDate) || "[Last Working Date]"}</strong>.
         </p>
 
         <p className="text-justify text-[12px] leading-[1.6]">
@@ -274,7 +273,7 @@ export default function LetterGenerator() {
       <div className="space-y-6">
         <div>
           <h1 className="text-3xl font-bold text-foreground">Letter Generator</h1>
-          <p className="mt-1 text-sm text-muted-foreground">Generate offer letters and experience letters using the fixed Webtech99 format.</p>
+          <p className="mt-1 text-sm text-muted-foreground">Generate offer letters and experience letters using the fixed Techview format.</p>
         </div>
 
         <div className="grid gap-6 xl:grid-cols-[360px_minmax(0,1fr)]">

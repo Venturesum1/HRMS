@@ -22,7 +22,7 @@ export default function Layout({ children }: { children: ReactNode }) {
       <aside className="w-64 bg-sidebar flex flex-col shrink-0">
         <div className="p-6 border-b border-sidebar-border">
           <h1 className="text-xl font-black tracking-tight text-sidebar-foreground">
-            WEB<span className="text-sidebar-primary">TECH</span>99
+            TECH<span className="text-sidebar-primary">VIEW</span>
           </h1>
           <p className="text-xs text-sidebar-foreground/50 mt-1">HRMS Portal</p>
         </div>
